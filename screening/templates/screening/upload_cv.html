@@ -1,0 +1,40 @@
+{% extends 'screening/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Upload CV for Screening</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Job Position</label>
+                        {{ form.job }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Candidate Name</label>
+                        {{ form.candidate_name }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Candidate Email</label>
+                        {{ form.candidate_email }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">CV File (PDF/DOCX)</label>
+                        {{ form.cv_file }}
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Screen CV</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

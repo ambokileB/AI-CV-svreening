@@ -1,0 +1,129 @@
+{% extends 'screening/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-code me-2"></i>API Documentation
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- API Overview -->
+                    <div class="mb-4">
+                        <h5>API Overview</h5>
+                        <p>The CV Screening API provides programmatic access to the screening system. All endpoints return JSON responses.</p>
+                        <div class="alert alert-info">
+                            <strong>Base URL:</strong> {{ request.scheme }}://{{ request.get_host }}/api/
+                        </div>
+                    </div>
+
+                    <!-- Authentication -->
+                    <div class="mb-4">
+                        <h5>Authentication</h5>
+                        <p>Currently, the API is open without authentication. In production, consider adding API keys or token authentication.</p>
+                    </div>
+
+                    <!-- Endpoints Table -->
+                    <div class="mb-4">
+                        <h5>Available Endpoints</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                        <th>Parameters</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/api/screen/</code></td>
+                                        <td><span class="badge bg-warning">POST</span></td>
+                                        <td>Screen a CV file</td>
+                                        <td>cv_file (file), job_description (text)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/candidates/</code></td>
+                                        <td><span class="badge bg-info">GET</span></td>
+                                        <td>Get all candidates</td>
+                                        <td>None</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/candidates/&lt;id&gt;/</code></td>
+                                        <td><span class="badge bg-info">GET</span></td>
+                                        <td>Get specific candidate</td>
+                                        <td>None</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/jobs/</code></td>
+                                        <td><span class="badge bg-info">GET</span></td>
+                                        <td>Get all jobs</td>
+                                        <td>None</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/stats/</code></td>
+                                        <td><span class="badge bg-info">GET</span></td>
+                                        <td>Get dashboard statistics</td>
+                                        <td>None</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Examples -->
+                    <div class="mb-4">
+                        <h5>Examples</h5>
+                        
+                        <div class="card mb-3">
+                            <div class="card-header bg-dark text-white">
+                                <h6 class="mb-0">Example: Screen CV using curl</h6>
+                            </div>
+                            <div class="card-body">
+                                <pre class="bg-light p-3 rounded"><code>curl -X POST \
+  -F "cv_file=@path/to/cv.pdf" \
+  -F "job_description=Data Engineer with Python and SQL experience" \
+  {{ request.scheme }}://{{ request.get_host }}/api/screen/</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header bg-dark text-white">
+                                <h6 class="mb-0">Example: Get candidates using Python</h6>
+                            </div>
+                            <div class="card-body">
+                                <pre class="bg-light p-3 rounded"><code>import requests
+
+response = requests.get("{{ request.scheme }}://{{ request.get_host }}/api/candidates/")
+candidates = response.json()
+print(candidates)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test API -->
+                    <div class="mb-4">
+                        <h5>Test the API</h5>
+                        <p>You can test the API endpoints directly from this page:</p>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'api_get_candidates' %}" class="btn btn-outline-primary" target="_blank">
+                                Test Candidates Endpoint
+                            </a>
+                            <a href="{% url 'api_get_jobs' %}" class="btn btn-outline-success" target="_blank">
+                                Test Jobs Endpoint
+                            </a>
+                            <a href="{% url 'api_get_stats' %}" class="btn btn-outline-info" target="_blank">
+                                Test Stats Endpoint
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

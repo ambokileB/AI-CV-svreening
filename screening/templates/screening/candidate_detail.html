@@ -1,0 +1,63 @@
+{% extends 'screening/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Candidate: {{ candidate.name }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Email:</strong> {{ candidate.email|default:"Not provided" }}</p>
+                        <p><strong>Job:</strong> {{ candidate.job.title }}</p>
+                        <p><strong>Screened on:</strong> {{ candidate.screened_at }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Final Score:</strong> 
+                            <span class="badge bg-{% if candidate.final_score >= 70 %}success{% elif candidate.final_score >= 50 %}warning{% else %}danger{% endif %}">
+                                {{ candidate.final_score }}%
+                            </span>
+                        </p>
+                        <p><strong>TF-IDF Score:</strong> {{ candidate.tfidf_score }}%</p>
+                        <p><strong>Skill Score:</strong> {{ candidate.skill_score }}%</p>
+                        <p><strong>Status:</strong> 
+                            <span class="badge bg-{% if candidate.status == 'HIGHLY_RECOMMENDED' %}success{% elif candidate.status == 'RECOMMENDED' %}warning{% else %}secondary{% endif %}">
+                                {{ candidate.get_status_display }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5> Found Skills</h5>
+                        <ul class="list-group">
+                            {% for skill in candidate.found_skills.split %}
+                            <li class="list-group-item list-group-item-success">{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5> Missing Skills</h5>
+                        <ul class="list-group">
+                            {% for skill in candidate.missing_skills.split %}
+                            <li class="list-group-item list-group-item-danger">{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <a href="{{ candidate.cv_file.url }}" class="btn btn-primary" target="_blank">Download CV</a>
+                <a href="{% url 'candidate_list' %}" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

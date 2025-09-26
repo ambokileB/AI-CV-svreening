@@ -1,0 +1,44 @@
+{% extends 'screening/base.html' %}
+
+{% block content %}
+<h2>Candidates</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Job</th>
+            <th>Score</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for candidate in candidates %}
+        <tr>
+            <td>{{ candidate.name }}</td>
+            <td>{{ candidate.job.title }}</td>
+            <td>
+                <span class="badge bg-{% if candidate.final_score >= 70 %}success{% elif candidate.final_score >= 50 %}warning{% else %}danger{% endif %}">
+                    {{ candidate.final_score }}%
+                </span>
+            </td>
+            <td>
+                <span class="badge bg-{% if candidate.status == 'HIGHLY_RECOMMENDED' %}success{% elif candidate.status == 'RECOMMENDED' %}warning{% else %}secondary{% endif %}">
+                    {{ candidate.get_status_display }}
+                </span>
+            </td>
+            <td>{{ candidate.screened_at|date:"M d, Y" }}</td>
+            <td>
+                <a href="{% url 'candidate_detail' candidate.id %}" class="btn btn-sm btn-info">View</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">No candidates screened yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
